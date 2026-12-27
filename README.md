@@ -1,56 +1,39 @@
-<h1 align="center">
-	minitalk
-</h1>
+<h1 align="center">minitalk</h1>
 
-<p align="center">
-  <img src="https://github.com/riceset/riceset/blob/main/42_badges/minitalke.png" alt="Push_swap 42 project badge"/>
-</p>
+<p align="center"><b><i>A client/server communication exercise using Unix signals and C.</i></b></p>
 
-## Summary
+## How it works
 
-> <i>The purpose of this project is to code a small data exchange program</i>
-> <i>using UNIX signals.</i>
-
-## Getting started
-
-First, clone this repository and `cd` into it:
-
-```zsh
-$ git clone https://github.com/riceset/minitalk; cd minitalk
+```mermaid
+flowchart LR
+  Client["Client: PID + message"] -->|"UNIX signals"| Server["Server: decode and display"]
 ```
 
-As this project uses the `libft` you will have to clone it on the root of the repository as well:
+The server prints its process ID. The client sends a message to that process using signals rather than a socket or pipe.
 
-```zsh
-$ git clone https://github.com/riceset/libft
-```
+## Build
 
-Compile the executable files with:
-
-```zsh
-$ make
-```
-
-You can also compile the files for the server or the client individually:
-
-```zsh
-$ make server
-```
-
-```zsh
-$ make client
+```sh
+git clone https://github.com/riceset/minitalk.git
+cd minitalk
+git clone https://github.com/riceset/libft.git
+make
 ```
 
 ## Usage
 
-First, start up the server and it will print a PID:
+In the first terminal:
 
-```zsh
-$ ./server
+```sh
+./server
 ```
 
-Now you can pass the PID of the server to the client as a command line argument with the message you wish to send:
+Copy the PID printed by the server. In a second terminal, replace `SERVER_PID` with that PID:
 
-```zsh
-$ ./client PID "Hello World"
+```sh
+./client SERVER_PID "Hello World"
 ```
+
+The server receives and prints the message.
+
+You can build the client or server individually with `make client` or `make server`. This is a 42 learning project demonstrating signal-based interprocess communication, not a general-purpose messaging protocol.
