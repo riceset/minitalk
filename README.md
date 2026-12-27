@@ -36,4 +36,22 @@ Copy the PID printed by the server. In a second terminal, replace `SERVER_PID` w
 
 The server receives and prints the message.
 
+### Actual two-process test
+
+Server terminal:
+
+```text
+$ ./server
+83133
+Hello from 42!
+```
+
+Client terminal:
+
+```sh
+$ ./client 83133 "Hello from 42!"
+```
+
+This is a captured run on macOS with both binaries built from the repository. The PID is from that run only; always use the PID of your own freshly started server, never the example number. Press Ctrl-C in the server terminal to stop it.
+
 You can build the client or server individually with `make client` or `make server`. This is a 42 learning project demonstrating signal-based interprocess communication, not a general-purpose messaging protocol.
